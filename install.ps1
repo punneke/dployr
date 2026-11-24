@@ -44,7 +44,7 @@
         $line = Get-Content -LiteralPath $sums | Where-Object { $_ -match $pattern } | Select-Object -First 1
         if (-not $line) { throw "SHA256SUMS.txt noemt $($asset.name) niet." }
         $expected = ([regex]::Match($line, $pattern)).Groups[1].Value.ToUpperInvariant()
-        $actual = (Get-FileHash -Algorithm SHA256 -Path $setup).Hash.ToUpperInvariant()
+        $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $setup).Hash.ToUpperInvariant()
         if ($actual -ne $expected) { throw "De installer komt niet overeen met SHA256SUMS.txt (verwacht $expected, gekregen $actual). Er is niets geinstalleerd." }
         Write-Host 'Checksum klopt.'
 
